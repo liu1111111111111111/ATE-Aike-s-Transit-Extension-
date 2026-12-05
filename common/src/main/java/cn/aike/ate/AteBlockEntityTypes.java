@@ -1,5 +1,6 @@
 package cn.aike.ate;
 
+import mtr.render.RenderLiftButtons;
 import cn.aike.ate.block.AteLiftCallButton;
 import cn.aike.ate.block.AteLiftPanel;
 import mtr.RegistryObject;
