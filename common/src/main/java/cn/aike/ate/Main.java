@@ -11,6 +11,8 @@ public class Main {
 
 	public static void init(RegistriesWrapper registries) {
 		registries.registerBlockAndItem("fujitec_mic400_1", AteBlocks.ATE_LIFT_CALL_BUTTON, CreativeModeTabs.ESCALATORS_LIFTS);
-		registries.registerBlockEntityType("fujitec_mic400_1", AteBlockEntityTypes.ATE_LIFT_CALL_BUTTON);
+	    registries.registerBlockEntityType("fujitec_mic400_1", AteBlockEntityTypes.ATE_LIFT_CALL_BUTTON);
+		registries.registerBlockAndItem("fujitec_mic400_1_panel", AteBlocks.ATE_LIFT_PANEL, CreativeModeTabs.ESCALATORS_LIFTS);
+        registries.registerBlockEntityType("fujitec_mic400_1_panel", AteBlockEntityTypes.ATE_LIFT_PANEL);
 	}
 }
