@@ -109,7 +109,7 @@ public class AteTextRenderer {
 	private static Font getFont() {
 		if (font == null) {
 			try {
-				font = Font.createFont(Font.TRUETYPE_FONT, Utilities.getInputStream(Minecraft.getInstance().getResourceManager().getResource(new ResourceLocation("ate", "font/ate_font.ttf"))));
+				font = Font.createFont(Font.TRUETYPE_FONT, Utilities.getInputStream(Minecraft.getInstance().getResourceManager().getResource(new ResourceLocation("ate", "font/fujitec_font.ttf"))));
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
