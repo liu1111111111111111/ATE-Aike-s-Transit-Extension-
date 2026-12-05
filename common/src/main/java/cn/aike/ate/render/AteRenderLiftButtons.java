@@ -1,143 +1,144 @@
 package cn.aike.ate.render;
 
-import com.mojang.blaze3d.platform.NativeImage;
+import cn.aike.ate.block.AteLiftCallButton;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import mtr.block.BlockLiftButtons;
+import mtr.block.IBlock;
+import mtr.client.ClientData;
 import mtr.client.IDrawing;
+import mtr.data.IGui;
+import mtr.data.Lift;
+import mtr.data.RailwayData;
+import mtr.item.ItemLiftButtonsLinkModifier;
+import mtr.mappings.BlockEntityRendererMapper;
 import mtr.mappings.Utilities;
+import mtr.mappings.UtilitiesClient;
 import mtr.render.MoreRenderLayers;
+import mtr.render.RenderLiftButtons;
+import mtr.render.RenderTrains;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Tuple;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
-import java.awt.Color;
-import java.awt.Font;
-import java.awt.FontMetrics;
-import java.awt.FontRenderContext;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
-import java.awt.geom.AffineTransform;
-import java.awt.image.BufferedImage;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
-public class AteTextRenderer {
+public class AteRenderLiftButtons extends BlockEntityRendererMapper<AteLiftCallButton.TileEntityAteLiftCallButton> implements IGui, IBlock {
 
-	private static Font font;
-	private static final Map<String, CachedText> TEXTURE_CACHE = new HashMap<>();
-	private static final int CANVAS_WIDTH = 512;
-	private static final int CANVAS_HEIGHT = 128;
+	private static final int HOVER_COLOR = 0xFFFFAAAA;
+	private static final ResourceLocation BUTTON_TEXTURE = new ResourceLocation("ate:textures/block/fujitec_mic400_1_button.png");
+	private static final ResourceLocation ARROW_TEXTURE = new ResourceLocation("mtr:textures/block/lift_arrow.png");
 
-	public static void drawText(PoseStack matrices, MultiBufferSource vertexConsumers, String text, float x, float y, float width, float height, int color, int light) {
-		if (text == null || text.isEmpty()) {
-			return;
-		}
-		final CachedText cachedText = getTexture(text);
-		if (cachedText == null) {
-			return;
-		}
-
-		// 保持文字比例，居中放进给定区域
-		final float scale = Math.min(width / cachedText.width, height / cachedText.height);
-		final float drawWidth = cachedText.width * scale;
-		final float drawHeight = cachedText.height * scale;
-		final float drawX = x + (width - drawWidth) / 2;
-		final float drawY = y + (height - drawHeight) / 2;
-
-		final VertexConsumer vertexConsumer = vertexConsumers.getBuffer(MoreRenderLayers.getLight(cachedText.resourceLocation, true));
-		IDrawing.drawTexture(matrices, vertexConsumer, drawX, drawY, drawWidth, drawHeight, cachedText.u1, cachedText.v1, cachedText.u2, cachedText.v2, Direction.UP, color, light);
+	public AteRenderLiftButtons(BlockEntityRenderDispatcher dispatcher) {
+		super(dispatcher);
 	}
 
-	private static CachedText getTexture(String text) {
-		final CachedText cached = TEXTURE_CACHE.get(text);
-		if (cached != null) {
-			return cached;
+	@Override
+	public void render(AteLiftCallButton.TileEntityAteLiftCallButton entity, float tickDelta, PoseStack matrices, MultiBufferSource vertexConsumers, int light, int overlay) {
+		final Level world = entity.getLevel();
+		if (world == null) {
+			return;
 		}
 
-		try {
-			final FontRenderContext context = new FontRenderContext(new AffineTransform(), true, true);
+		final Player player = Minecraft.getInstance().player;
+		if (player == null) {
+			return;
+		}
 
-			// 从 100 号字开始，太大就自动缩小，直到能放进画布
-			Font sizedFont = getFont().deriveFont(Font.PLAIN, 100F);
-			while (sizedFont.getStringBounds(text, context).getWidth() > CANVAS_WIDTH * 0.9F && sizedFont.getSize() > 8) {
-				sizedFont = getFont().deriveFont(Font.PLAIN, sizedFont.getSize() - 4F);
-			}
+		final BlockPos pos = entity.getBlockPos();
+		if (RenderTrains.shouldNotRender(pos, RenderTrains.maxTrainRenderDistance, null)) {
+			return;
+		}
 
-			final BufferedImage image = new BufferedImage(CANVAS_WIDTH, CANVAS_HEIGHT, BufferedImage.TYPE_INT_ARGB);
-			final Graphics2D graphics = image.createGraphics();
-			graphics.setColor(Color.WHITE);
-			graphics.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-			graphics.setFont(sizedFont);
-			final FontMetrics metrics = graphics.getFontMetrics();
-			final int textWidth = (int) Math.ceil(sizedFont.getStringBounds(text, context).getWidth());
-			final int drawX = (CANVAS_WIDTH - textWidth) / 2;
-			final int baseline = (CANVAS_HEIGHT + metrics.getAscent() - metrics.getDescent()) / 2;
-			graphics.drawString(text, drawX, baseline);
-			graphics.dispose();
+		final BlockState state = world.getBlockState(pos);
+		final Direction facing = IBlock.getStatePropertySafe(state, HorizontalDirectionalBlock.FACING);
+		final boolean holdingLinker = Utilities.isHolding(player, item -> item instanceof ItemLiftButtonsLinkModifier || Block.byItem(item) instanceof BlockLiftButtons || Block.byItem(item) instanceof AteLiftCallButton);
 
-			final int textTop = baseline - metrics.getAscent();
-			final int textBottom = baseline + metrics.getDescent();
+		matrices.pushPose();
+		matrices.translate(0.5, 0, 0.5);
 
-			final NativeImage nativeImage = new NativeImage(NativeImage.Format.RGBA, CANVAS_WIDTH, CANVAS_HEIGHT, false);
-			for (int pixelY = 0; pixelY < CANVAS_HEIGHT; pixelY++) {
-				for (int pixelX = 0; pixelX < CANVAS_WIDTH; pixelX++) {
-					final int argb = image.getRGB(pixelX, pixelY);
-					final int a = (argb >> 24) & 0xFF;
-					final int r = (argb >> 16) & 0xFF;
-					final int g = (argb >> 8) & 0xFF;
-					final int b = argb & 0xFF;
-					nativeImage.setPixelRGBA(pixelX, pixelY, (a << 24) + (b << 16) + (g << 8) + r);
+		final boolean[] buttonStates = {false, false, false, false};
+		final Map<BlockPos, Tuple<String, Lift.LiftDirection>> liftDisplays = new HashMap<>();
+		final List<BlockPos> liftPositions = new ArrayList<>();
+		entity.forEachTrackPosition(world, (trackPosition, trackFloorTileEntity) -> {
+			RenderLiftButtons.renderLiftObjectLink(matrices, vertexConsumers, world, pos, trackPosition, facing, holdingLinker);
+
+			ClientData.LIFTS.forEach(lift -> {
+				if (lift.hasFloor(trackPosition)) {
+					lift.hasUpDownButtonForFloor(trackPosition.getY(), buttonStates);
+					if (lift.liftInstructions.containsInstruction(trackPosition.getY(), true)) {
+						buttonStates[2] = true;
+					}
+					if (lift.liftInstructions.containsInstruction(trackPosition.getY(), false)) {
+						buttonStates[3] = true;
+					}
+
+					final BlockPos liftPos = RailwayData.newBlockPos(lift.getPositionX(), 0, lift.getPositionZ());
+					liftPositions.add(liftPos);
+					liftDisplays.put(liftPos, new Tuple<>(ClientData.DATA_CACHE.requestLiftFloorText(lift.getCurrentFloorBlockPos())[0], lift.getLiftDirection()));
+				}
+			});
+		});
+		liftPositions.sort(Comparator.comparingInt(checkPos -> facing.getStepX() * (checkPos.getZ() - pos.getZ()) - facing.getStepZ() * (checkPos.getX() - pos.getX())));
+
+		final HitResult hitResult = Minecraft.getInstance().hitResult;
+		final boolean lookingAtTopHalf;
+		final boolean lookingAtBottomHalf;
+		if (hitResult == null || !IBlock.getStatePropertySafe(state, BlockLiftButtons.UNLOCKED)) {
+			lookingAtTopHalf = false;
+			lookingAtBottomHalf = false;
+		} else {
+			final Vec3 hitLocation = hitResult.getLocation();
+			final double hitX = hitLocation.x - Math.floor(hitLocation.x);
+			final double hitY = hitLocation.y - Math.floor(hitLocation.y);
+			final double hitZ = hitLocation.z - Math.floor(hitLocation.z);
+			final boolean inBlock = hitX > 0 && hitY > 0 && hitZ > 0 && RailwayData.newBlockPos(hitLocation).equals(pos);
+			lookingAtTopHalf = inBlock && (!buttonStates[1] || hitY > 0.25 && hitY < 0.5);
+			lookingAtBottomHalf = inBlock && (!buttonStates[0] || hitY < 0.25);
+		}
+
+		UtilitiesClient.rotateYDegrees(matrices, -facing.toYRot());
+		matrices.translate(0, 0, 0.4375 - SMALL_OFFSET);
+
+		if (buttonStates[0]) {
+			final VertexConsumer vertexConsumer = vertexConsumers.getBuffer(buttonStates[2] || lookingAtTopHalf ? MoreRenderLayers.getLight(BUTTON_TEXTURE, true) : MoreRenderLayers.getExterior(BUTTON_TEXTURE));
+			IDrawing.drawTexture(matrices, vertexConsumer, -1.5F / 16, (buttonStates[1] ? 4.5F : 2.5F) / 16, 3F / 16, 3F / 16, 0, 1, 1, 0, facing, buttonStates[2] ? RenderTrains.LIFT_LIGHT_COLOR : lookingAtTopHalf ? HOVER_COLOR : ARGB_GRAY, light);
+		}
+		if (buttonStates[1]) {
+			final VertexConsumer vertexConsumer = vertexConsumers.getBuffer(buttonStates[3] || lookingAtBottomHalf ? MoreRenderLayers.getLight(BUTTON_TEXTURE, true) : MoreRenderLayers.getExterior(BUTTON_TEXTURE));
+			IDrawing.drawTexture(matrices, vertexConsumer, -1.5F / 16, (buttonStates[0] ? 0.5F : 2.5F) / 16, 3F / 16, 3F / 16, 0, 0, 1, 1, facing, buttonStates[3] ? RenderTrains.LIFT_LIGHT_COLOR : lookingAtBottomHalf ? HOVER_COLOR : ARGB_GRAY, light);
+		}
+
+		final float maxWidth = Math.min(0.25F, 0.375F / liftPositions.size());
+		UtilitiesClient.rotateZDegrees(matrices, 180);
+		matrices.translate(maxWidth * (0.5 - liftPositions.size() / 2F), 0, 0);
+		IDrawing.drawTexture(matrices, vertexConsumers.getBuffer(MoreRenderLayers.getExterior(new ResourceLocation("mtr:textures/block/black.png"))), -maxWidth / 2, -0.9375F, maxWidth * liftPositions.size(), 0.40625F, Direction.UP, light);
+		matrices.translate(0, -0.875, -SMALL_OFFSET);
+
+		liftPositions.forEach(liftPosition -> {
+			final Tuple<String, Lift.LiftDirection> liftDisplay = liftDisplays.get(liftPosition);
+			if (liftDisplay != null) {
+				AteTextRenderer.drawText(matrices, vertexConsumers, liftDisplay.getA(), -maxWidth / 2, 0.1875F, maxWidth, 0.125F, RenderTrains.LIFT_LIGHT_COLOR, light);
+
+				if (liftDisplay.getB() != Lift.LiftDirection.NONE) {
+					final VertexConsumer arrowConsumer = vertexConsumers.getBuffer(MoreRenderLayers.getLight(ARROW_TEXTURE, true));
+					IDrawing.drawTexture(matrices, arrowConsumer, -maxWidth / 6, 0, maxWidth / 3, maxWidth / 3, 0, liftDisplay.getB() == Lift.LiftDirection.UP ? 0 : 1, 1, liftDisplay.getB() == Lift.LiftDirection.UP ? 1 : 0, Direction.UP, RenderTrains.LIFT_LIGHT_COLOR, MAX_LIGHT_GLOWING);
 				}
 			}
+			matrices.translate(maxWidth, 0, 0);
+		});
 
-			final ResourceLocation resourceLocation = new ResourceLocation("ate", "dynamic_text_" + TEXTURE_CACHE.size());
-			Minecraft.getInstance().getTextureManager().register(resourceLocation, new DynamicTexture(nativeImage));
-
-			final CachedText cachedText = new CachedText(resourceLocation, textWidth, textBottom - textTop,
-					(float) drawX / CANVAS_WIDTH, (float) textTop / CANVAS_HEIGHT,
-					(float) (drawX + textWidth) / CANVAS_WIDTH, (float) textBottom / CANVAS_HEIGHT);
-			TEXTURE_CACHE.put(text, cachedText);
-			return cachedText;
-		} catch (Exception e) {
-			e.printStackTrace();
-			return null;
-		}
-	}
-
-	private static Font getFont() {
-		if (font == null) {
-			try {
-				font = Font.createFont(Font.TRUETYPE_FONT, Utilities.getInputStream(Minecraft.getInstance().getResourceManager().getResource(new ResourceLocation("ate", "font/fujitec.ttf"))));
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
-			if (font == null) {
-				font = new Font(Font.SANS_SERIF, Font.PLAIN, 100);
-			}
-		}
-		return font;
-	}
-
-	private static class CachedText {
-
-		private final ResourceLocation resourceLocation;
-		private final float width;
-		private final float height;
-		private final float u1;
-		private final float v1;
-		private final float u2;
-		private final float v2;
-
-		private CachedText(ResourceLocation resourceLocation, float width, float height, float u1, float v1, float u2, float v2) {
-			this.resourceLocation = resourceLocation;
-			this.width = width;
-			this.height = height;
-			this.u1 = u1;
-			this.v1 = v1;
-			this.u2 = u2;
-			this.v2 = v2;
-		}
+		matrices.popPose();
 	}
 }
