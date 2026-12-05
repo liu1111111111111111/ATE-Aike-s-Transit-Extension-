@@ -12,10 +12,10 @@ import mtr.data.Lift;
 import mtr.data.RailwayData;
 import mtr.item.ItemLiftButtonsLinkModifier;
 import mtr.mappings.BlockEntityRendererMapper;
-import mtr.render.RenderLiftButtons;
 import mtr.mappings.Utilities;
 import mtr.mappings.UtilitiesClient;
 import mtr.render.MoreRenderLayers;
+import mtr.render.RenderLiftButtons;
 import mtr.render.RenderTrains;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -38,6 +38,7 @@ public class AteRenderLiftButtons extends BlockEntityRendererMapper<AteLiftCallB
 
 	private static final int HOVER_COLOR = 0xFFFFAAAA;
 	private static final ResourceLocation BUTTON_TEXTURE = new ResourceLocation("ate:textures/block/fujitec_mic400_1_button.png");
+	private static final ResourceLocation ARROW_TEXTURE = new ResourceLocation("mtr:textures/block/lift_arrow.png");
 
 	public AteRenderLiftButtons(BlockEntityRenderDispatcher dispatcher) {
 		super(dispatcher);
@@ -128,7 +129,12 @@ public class AteRenderLiftButtons extends BlockEntityRendererMapper<AteLiftCallB
 		liftPositions.forEach(liftPosition -> {
 			final Tuple<String, Lift.LiftDirection> liftDisplay = liftDisplays.get(liftPosition);
 			if (liftDisplay != null) {
-				RenderTrains.renderLiftDisplay(matrices, vertexConsumers, pos, liftDisplay.getA(), liftDisplay.getB(), maxWidth, 0.3125F);
+				AteTextRenderer.drawText(matrices, vertexConsumers, liftDisplay.getA(), -maxWidth / 2, 0.1875F, maxWidth, 0.125F, RenderTrains.LIFT_LIGHT_COLOR, light);
+
+				if (liftDisplay.getB() != Lift.LiftDirection.NONE) {
+					final VertexConsumer arrowConsumer = vertexConsumers.getBuffer(MoreRenderLayers.getLight(ARROW_TEXTURE, true));
+					IDrawing.drawTexture(matrices, arrowConsumer, -maxWidth / 6, 0, maxWidth / 3, maxWidth / 3, 0, liftDisplay.getB() == Lift.LiftDirection.UP ? 0 : 1, 1, liftDisplay.getB() == Lift.LiftDirection.UP ? 1 : 0, Direction.UP, RenderTrains.LIFT_LIGHT_COLOR, MAX_LIGHT_GLOWING);
+				}
 			}
 			matrices.translate(maxWidth, 0, 0);
 		});
