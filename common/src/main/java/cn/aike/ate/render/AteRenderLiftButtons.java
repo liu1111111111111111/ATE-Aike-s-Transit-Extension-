@@ -12,6 +12,7 @@ import mtr.data.Lift;
 import mtr.data.RailwayData;
 import mtr.item.ItemLiftButtonsLinkModifier;
 import mtr.mappings.BlockEntityRendererMapper;
+import mtr.render.RenderLiftButtons;
 import mtr.mappings.Utilities;
 import mtr.mappings.UtilitiesClient;
 import mtr.render.MoreRenderLayers;
@@ -70,7 +71,7 @@ public class AteRenderLiftButtons extends BlockEntityRendererMapper<AteLiftCallB
 		final Map<BlockPos, Tuple<String, Lift.LiftDirection>> liftDisplays = new HashMap<>();
 		final List<BlockPos> liftPositions = new ArrayList<>();
 		entity.forEachTrackPosition(world, (trackPosition, trackFloorTileEntity) -> {
-			RenderTrains.renderLiftObjectLink(matrices, vertexConsumers, world, pos, trackPosition, facing, holdingLinker);
+			RenderLiftButtons.renderLiftObjectLink(matrices, vertexConsumers, world, pos, trackPosition, facing, holdingLinker);
 
 			ClientData.LIFTS.forEach(lift -> {
 				if (lift.hasFloor(trackPosition)) {
