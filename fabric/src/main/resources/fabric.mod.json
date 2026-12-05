@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "ate",
+	"version": "${version}",
+	"name": "MtrAddonTemplate",
+	"description": "MtrAddonTemplate",
+	"authors": [
+		"Zbx1425"
+	],
+	"contact": {
+		"homepage": "https://github.com/zbx1425/mtr-addon-template",
+		"sources": "https://github.com/zbx1425/mtr-addon-template"
+	},
+	"license": "GPLv2",
+	"icon": "icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"cn.aike.ate.fabric.MainFabric"
+		],
+		"client": [
+			"cn.aike.ate.fabric.MainFabricClient"
+		],
+		"modmenu": [
+			"cn.aike.ate.fabric.ModMenuApiImpl"
+		]
+	},
+	"mixins": [
+		"mtraddontemplate.mixins.json"
+	],
+	"depends": {
+		"fabric": "*",
+		"minecraft": "*",
+		"mtr": "*"
+	}
+}
