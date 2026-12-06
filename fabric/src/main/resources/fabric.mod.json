@@ -1,15 +1,15 @@
 {
 	"schemaVersion": 1,
 	"id": "ate",
-	"version": "${version}",
-	"name": "ATE 电梯附属",
-	"description": "ATE Elevator Addon: Fujitec / Hitachi / Schindler lift buttons, arrival light & sound player",
+	"version": "1.18.2-1.0.0-b1",
+	"name": "Aike's Transit Extension",
+	"description": "Aike's Transit Extension",
 	"authors": [
-		"Zbx1425"
+		"AIKE"
 	],
 	"contact": {
-		"homepage": "https://github.com/zbx1425/mtr-addon-template",
-		"sources": "https://github.com/zbx1425/mtr-addon-template"
+		"homepage": "https://github.com/liu1111111111111111/ATE-Aike-s-Transit-Extension-",
+		"sources": "https://github.com/liu1111111111111111/ATE-Aike-s-Transit-Extension-"
 	},
 	"license": "GPLv2",
 	"icon": "icon.png",
