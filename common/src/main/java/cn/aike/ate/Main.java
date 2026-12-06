@@ -23,15 +23,12 @@ public class Main {
 		registries.registerBlockAndItem("lift_arrival_sound_player", AteBlocks.LIFT_ARRIVAL_SOUND_PLAYER, AteItemGroups.BLOCK_GROUP);
 		registries.registerBlockEntityType("lift_arrival_sound_player", AteBlockEntityTypes.LIFT_ARRIVAL_SOUND_PLAYER_ENTITY);
 
-		// ===== 品牌外呼与按钮（注册名和贴图文件一一对应）=====
+		// ===== 品牌外呼（注册名和贴图文件一一对应）=====
 		registries.registerBlockAndItem("hitachi_vib681_single", AteBlocks.HITACHI_VIB681_SINGLE, AteItemGroups.BLOCK_GROUP);
 		registries.registerBlockEntityType("hitachi_vib681_single", AteBlockEntityTypes.HITACHI_VIB681_SINGLE_ENTITY);
 
 		registries.registerBlockAndItem("schindler_linea_panel_1_black_single", AteBlocks.SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE, AteItemGroups.BLOCK_GROUP);
 		registries.registerBlockEntityType("schindler_linea_panel_1_black_single", AteBlockEntityTypes.SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE_ENTITY);
-
-		registries.registerBlockAndItem("schindler_fi_gs_button_1", AteBlocks.SCHINDLER_FI_GS_BUTTON_1, AteItemGroups.BLOCK_GROUP);
-		registries.registerBlockEntityType("schindler_fi_gs_button_1", AteBlockEntityTypes.SCHINDLER_FI_GS_BUTTON_1_ENTITY);
 
 		// 电梯门：方块不自动生成物品，用自定义物品（能一次放两格宽）
 		registries.registerBlock("glass_lift_door_1", AteBlocks.GLASS_LIFT_DOOR_1);
