@@ -1,0 +1,8 @@
+{
+	"variants": {
+		"facing=north": { "model": "ate:block/lift_arrival_light" },
+		"facing=east": { "model": "ate:block/lift_arrival_light", "y": 90 },
+		"facing=south": { "model": "ate:block/lift_arrival_light", "y": 180 },
+		"facing=west": { "model": "ate:block/lift_arrival_light", "y": 270 }
+	}
+}

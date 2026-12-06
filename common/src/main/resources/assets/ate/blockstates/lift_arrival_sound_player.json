@@ -1,0 +1,8 @@
+{
+	"variants": {
+		"facing=north": { "model": "ate:block/lift_arrival_sound_player" },
+		"facing=east": { "model": "ate:block/lift_arrival_sound_player", "y": 90 },
+		"facing=south": { "model": "ate:block/lift_arrival_sound_player", "y": 180 },
+		"facing=west": { "model": "ate:block/lift_arrival_sound_player", "y": 270 }
+	}
+}
