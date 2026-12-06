@@ -1,21 +1,99 @@
 {
-	"parent": "block/block",
 	"textures": {
-		"particle": "ate:block/fujitec_mic400_1",
-		"panel": "ate:block/fujitec_mic400_1"
+		"0": "ate:block/fujitec_mic400_1",
+		"particle": "ate:block/fujitec_mic400_1"
 	},
 	"elements": [
 		{
-			"from": [5, 0, 0],
-			"to": [11, 16, 1],
+			"from": [
+				6.95,
+				0.6,
+				0
+			],
+			"to": [
+				9.05,
+				12.4,
+				0.05
+			],
 			"faces": {
-				"down": { "texture": "#particle", "cullface": "down" },
-				"up": { "texture": "#particle", "cullface": "up" },
-				"east": { "texture": "#particle" },
-				"west": { "texture": "#particle" },
-				"north": { "texture": "#particle", "cullface": "north" },
-				"south": { "texture": "#panel" }
+				"north": {
+					"uv": [
+						0,
+						0,
+						0.3,
+						11
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0.3,
+						11
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0.5,
+						11
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0.3,
+						11
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0.3,
+						11
+					],
+					"texture": "#0"
+				}
 			}
 		}
-	]
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"translation": [
+				0,
+				3.75,
+				7.5
+			]
+		},
+		"thirdperson_lefthand": {
+			"translation": [
+				0,
+				3.75,
+				7.5
+			]
+		},
+		"fixed": {
+			"translation": [
+				0,
+				0,
+				8.5
+			]
+		}
+	}
 }
