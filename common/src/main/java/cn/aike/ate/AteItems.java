@@ -1,0 +1,30 @@
+package cn.aike.ate;
+
+import cn.aike.ate.item.ItemGlassLiftDoor;
+import cn.aike.ate.item.ItemLiftAutoConnector;
+import cn.aike.ate.item.ItemOpaqueLiftDoor;
+import mtr.RegistryObject;
+import mtr.mappings.RegistryUtilities;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+
+public class AteItems {
+	public static final RegistryObject<Item> LIFT_FLOOR_SETTER =
+			new RegistryObject<>(() -> new Item(RegistryUtilities.createItemProperties().stacksTo(1)));
+	public static final RegistryObject<Item> MOD_LOGO =
+			new RegistryObject<>(() -> new Item(RegistryUtilities.createItemProperties().stacksTo(1)));
+	public static final RegistryObject<Item> LIFT_BUTTON_AUTO_CONNECTOR =
+			new RegistryObject<>(ItemLiftAutoConnector::new);
+	public static final RegistryObject<Item> LIFT_ARRIVAL_LIGHT =
+			new RegistryObject<>(() -> new BlockItem(AteBlocks.LIFT_ARRIVAL_LIGHT.get(), RegistryUtilities.createItemProperties()));
+	public static final RegistryObject<Item> LIFT_ARRIVAL_SOUND_PLAYER =
+			new RegistryObject<>(() -> new BlockItem(AteBlocks.LIFT_ARRIVAL_SOUND_PLAYER.get(), RegistryUtilities.createItemProperties()));
+	public static final RegistryObject<Item> ONBOARD_TOOL =
+			new RegistryObject<>(() -> new Item(RegistryUtilities.createItemProperties().stacksTo(1)));
+	public static final RegistryObject<Item> OPAQUE_LIFT_DOOR_1 =
+			new RegistryObject<>(() -> new ItemOpaqueLiftDoor(RegistryUtilities.createItemProperties()));
+	public static final RegistryObject<Item> GLASS_LIFT_DOOR_1 =
+			new RegistryObject<>(() -> new ItemGlassLiftDoor(RegistryUtilities.createItemProperties()));
+	public static final RegistryObject<Item> LIFT_PARTS_LINK_MODIFIER =
+			new RegistryObject<>(() -> new ItemLiftPartsLinkModifier(true));
+}
