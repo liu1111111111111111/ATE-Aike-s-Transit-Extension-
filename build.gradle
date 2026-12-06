@@ -39,7 +39,7 @@ subprojects {
 	}
 
 	dependencies {
-		annotationProcessor 'systems.manifold:manifold-preprocessor:2022.1.29'
+		
 		minecraft "com.mojang:minecraft:${minecraft_version}"
 		mappings is_1_19_3 ? loom.officialMojangMappings() : loom.layered() {
 			officialMojangMappings()
@@ -126,7 +126,7 @@ allprojects {
 			options.release.set(17)
 		}
 
-        options.compilerArgs += ['-Xplugin:Manifold', '-AMC_VERSION=' + minecraft_version_int]
+        // manifold removed
 	}
 
 	afterEvaluate {

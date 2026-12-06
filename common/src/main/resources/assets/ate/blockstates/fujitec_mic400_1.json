@@ -1,8 +1,39 @@
 {
-	"variants": {
-		"facing=north": { "model": "ate:block/fujitec_mic400_1" },
-		"facing=east": { "model": "ate:block/fujitec_mic400_1", "y": 90 },
-		"facing=south": { "model": "ate:block/fujitec_mic400_1", "y": 180 },
-		"facing=west": { "model": "ate:block/fujitec_mic400_1", "y": 270 }
-	}
+	"multipart": [
+		{
+			"when": {
+				"facing": "north"
+			},
+			"apply": {
+				"model": "ate:block/fujitec_mic400_1"
+			}
+		},
+		{
+			"when": {
+				"facing": "east"
+			},
+			"apply": {
+				"model": "ate:block/fujitec_mic400_1",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "south"
+			},
+			"apply": {
+				"model": "ate:block/fujitec_mic400_1",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "west"
+			},
+			"apply": {
+				"model": "ate:block/fujitec_mic400_1",
+				"y": 270
+			}
+		}
+	]
 }

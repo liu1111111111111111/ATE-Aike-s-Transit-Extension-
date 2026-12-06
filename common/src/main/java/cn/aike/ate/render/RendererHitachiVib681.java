@@ -8,11 +8,16 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jetbrains.annotations.NotNull;
 
+/**
+ * 日立 VIB681 外呼渲染器。
+ * 模型面板：x 6.75~9.25（宽 2.5），y 2.875~12.91（显示区 0.18~0.807），厚 0.45，贴 z=0 面。
+ * 楼层号用 hitachi-bxsclc5-led 字体，箭头用 hitachi_arrow_dot 点阵贴图（白色，渲染时染橙色）。
+ */
 public class RendererHitachiVib681 extends RendererAbstractLiftButtons<BrandLiftButtonsBlockEntity> {
 
 	private static final ResourceLocation BUTTON_NORMAL = new ResourceLocation(Main.MOD_ID, "textures/button/fl_pw.png");
 	private static final ResourceLocation BUTTON_PRESSED = new ResourceLocation(Main.MOD_ID, "textures/button/fl_pw.png");
-	private static final ResourceLocation ARROW_TEXTURE = new ResourceLocation(Main.MOD_ID, "textures/arrow/hitachi_bxsclc5_arrow.png");
+	private static final ResourceLocation ARROW_TEXTURE = new ResourceLocation(Main.MOD_ID, "textures/arrow/hitachi_arrow_dot.png");
 
 	public RendererHitachiVib681() {
 		super();
@@ -25,40 +30,37 @@ public class RendererHitachiVib681 extends RendererAbstractLiftButtons<BrandLift
 		this.buttonTintColor = 0xFFFFFF;
 		this.fontName = "hitachi-bxsclc5-led";
 		this.defaultFloorText = "??";
-		this.baseYOffset = -0.135f;
-		this.floorNumberY = 0.78f;
-		this.floorNumberXOffset = 0.5f;
-		this.arrowY = 0.88f;
-		this.buttonUpY = 0.48f;
-		this.buttonDownY = 0.35f;
-		this.buttonSize = 0.068f;
-		this.arrowWidth = 0.125f;
-		this.arrowHeight = 0.125f;
+
+		// 面板显示区 y 0.18~0.807：箭头 0.72（上，完全在显示区内）、楼层号 0.64、按钮 0.28
+		this.floorNumberY = 0.64f;
+		this.arrowY = 0.72f;
+		this.buttonY = 0.365f;
+		this.buttonGap = 0.07f;
+		this.buttonSize = 0.05f;
+		this.arrowWidth = 0.05f;
+		this.arrowHeight = 0.05f;
 		this.depthOffset = 0.002f;
-		this.floorScaleTwoChars = 0.0009f;
-		this.floorScaleThreeChars = 0.00085f;
+		this.panelFaceDepth = 0.45f / 16f;
+
+		this.floorScaleTwoChars = 0.0012f;
+		this.floorScaleThreeChars = 0.0011f;
 		this.floorScaleExtraReduction = 0.0001f;
-		this.floorScaleMin = 0.0001f;
+		this.floorScaleMin = 0.0003f;
 		this.arrowScale = 0.0008f;
 		this.arrowRenderMode = ArrowRenderMode.TEXTURE;
-		this.singleButtonOffset = 0.06f;
 		this.enableCustomSpacing = true;
-		this.characterSpacing = 2.0f;
+		// 字距加大让两位数之间留一条小缝（数字步进为字宽的 0.8 倍，需补回约 20% 字宽）
+		this.characterSpacing = 9.0f;
 		this.letterSpacingFactor = 1.0f;
 
-		this.linkR = 255;
-		this.linkG = 140;
-		this.linkB = 0;
-
-		// 双电梯参数
-		this.dualDisplayOffset = 0.095f;
-		this.dualFloorScaleTwoChars = 0.0009f;
-		this.dualFloorScaleThreeChars = 0.00085f;
-		this.dualFloorScaleExtraReduction = 0.0001f;
-		this.dualFloorScaleMin = 0.0001f;
-		this.dualArrowScale = 0.0008f;
-		this.dualArrowWidth = 0.125f;
-		this.dualArrowHeight = 0.125f;
+		this.dualDisplayOffset = 0.042f;
+		this.dualFloorScaleTwoChars = 0.0008f;
+		this.dualFloorScaleThreeChars = 0.0007f;
+		this.dualFloorScaleExtraReduction = 0.00008f;
+		this.dualFloorScaleMin = 0.0002f;
+		this.dualArrowScale = 0.0006f;
+		this.dualArrowWidth = 0.04f;
+		this.dualArrowHeight = 0.04f;
 	}
 
 	@NotNull
@@ -74,4 +76,11 @@ public class RendererHitachiVib681 extends RendererAbstractLiftButtons<BrandLift
 		}
 		return super.getFacingFromState(state);
 	}
+
+	@Override
+	protected int linkR() { return 255; }
+	@Override
+	protected int linkG() { return 140; }
+	@Override
+	protected int linkB() { return 0; }
 }

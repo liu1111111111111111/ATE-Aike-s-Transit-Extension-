@@ -2,8 +2,8 @@
 	"schemaVersion": 1,
 	"id": "ate",
 	"version": "${version}",
-	"name": "MtrAddonTemplate",
-	"description": "MtrAddonTemplate",
+	"name": "ATE 电梯附属",
+	"description": "ATE Elevator Addon: Fujitec / Hitachi / Schindler lift buttons, arrival light & sound player",
 	"authors": [
 		"Zbx1425"
 	],
@@ -19,7 +19,8 @@
 			"cn.aike.ate.fabric.MainFabric"
 		],
 		"client": [
-			"cn.aike.ate.fabric.MainFabricClient"
+			"cn.aike.ate.fabric.MainFabricClient",
+			"cn.aike.ate.AteClient"
 		],
 		"modmenu": [
 			"cn.aike.ate.fabric.ModMenuApiImpl"

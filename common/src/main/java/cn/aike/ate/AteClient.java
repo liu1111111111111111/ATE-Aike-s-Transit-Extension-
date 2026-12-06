@@ -38,7 +38,7 @@ public class AteClient implements ClientModInitializer {
 		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.LIFT_ARRIVAL_SOUND_PLAYER.get(), RenderType.cutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.HITACHI_VIB681_SINGLE.get(), RenderType.cutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE.get(), RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.ATE_LIFT_CALL_BUTTON.get(), RenderType.cutout());
+		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.FUJITEC_MIC400_1.get(), RenderType.cutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.OPAQUE_LIFT_DOOR_1.get(), RenderType.cutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.GLASS_LIFT_DOOR_1.get(), RenderType.cutout());
 
@@ -52,7 +52,7 @@ public class AteClient implements ClientModInitializer {
 				context -> new RendererLiftArrivalLight()
 		);
 		BlockEntityRendererRegistry.register(
-				AteBlockEntityTypes.ATE_LIFT_CALL_BUTTON.get(),
+				AteBlockEntityTypes.FUJITEC_MIC400_1_ENTITY.get(),
 				context -> new RendererFujitecMic400()
 		);
 		BlockEntityRendererRegistry.register(
@@ -72,12 +72,10 @@ public class AteClient implements ClientModInitializer {
 				context -> new RenderGlassLiftDoor(context)
 		);
 
-		AteCustomFontManager.getInstance().initialize();
 		ResourceManagerHelper.get(PackType.CLIENT_RESOURCES)
 				.registerReloadListener(new SimpleSynchronousResourceReloadListener() {
 					@Override
 					public void onResourceManagerReload(ResourceManager resourceManager) {
-						AteCustomFontManager.getInstance().clearCache();
 						RendererCustomFont.cleanupAll();
 					}
 

@@ -1,34 +1,39 @@
 {
-	"variants": {
-		"facing=north,dual=false": {
-			"model": "ate:block/schindler_linea_panel_1_black_single"
+	"multipart": [
+		{
+			"when": {
+				"facing": "north"
+			},
+			"apply": {
+				"model": "ate:block/schindler_linea_panel_1_black_single"
+			}
 		},
-		"facing=north,dual=true": {
-			"model": "ate:block/schindler_linea_panel_1_black_single"
+		{
+			"when": {
+				"facing": "east"
+			},
+			"apply": {
+				"model": "ate:block/schindler_linea_panel_1_black_single",
+				"y": 90
+			}
 		},
-		"facing=east,dual=false": {
-			"model": "ate:block/schindler_linea_panel_1_black_single",
-			"y": 90
+		{
+			"when": {
+				"facing": "south"
+			},
+			"apply": {
+				"model": "ate:block/schindler_linea_panel_1_black_single",
+				"y": 180
+			}
 		},
-		"facing=east,dual=true": {
-			"model": "ate:block/schindler_linea_panel_1_black_single",
-			"y": 90
-		},
-		"facing=south,dual=false": {
-			"model": "ate:block/schindler_linea_panel_1_black_single",
-			"y": 180
-		},
-		"facing=south,dual=true": {
-			"model": "ate:block/schindler_linea_panel_1_black_single",
-			"y": 180
-		},
-		"facing=west,dual=false": {
-			"model": "ate:block/schindler_linea_panel_1_black_single",
-			"y": 270
-		},
-		"facing=west,dual=true": {
-			"model": "ate:block/schindler_linea_panel_1_black_single",
-			"y": 270
+		{
+			"when": {
+				"facing": "west"
+			},
+			"apply": {
+				"model": "ate:block/schindler_linea_panel_1_black_single",
+				"y": 270
+			}
 		}
-	}
+	]
 }

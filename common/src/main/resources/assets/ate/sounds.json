@@ -1,0 +1,62 @@
+{
+	"lift_arrival_sound_1": {
+		"sounds": [
+			"ate:lift_arrival_sound_1"
+		],
+		"category": "block"
+	},
+	"lift_arrival_sound_2": {
+		"sounds": [
+			"ate:lift_arrival_sound_2"
+		],
+		"category": "block"
+	},
+	"lift_arrival_sound_3": {
+		"sounds": [
+			"ate:lift_arrival_sound_3"
+		],
+		"category": "block"
+	},
+	"lift_arrival_sound_4": {
+		"sounds": [
+			"ate:lift_arrival_sound_4"
+		],
+		"category": "block"
+	},
+	"lift_arrival_sound_5": {
+		"sounds": [
+			"ate:lift_arrival_sound_5"
+		],
+		"category": "block"
+	},
+	"lift_arrival_sound_6": {
+		"sounds": [
+			"ate:lift_arrival_sound_6"
+		],
+		"category": "block"
+	},
+	"lift_arrival_sound_7": {
+		"sounds": [
+			"ate:lift_arrival_sound_7"
+		],
+		"category": "block"
+	},
+	"lift_arrival_sound_8": {
+		"sounds": [
+			"ate:lift_arrival_sound_8"
+		],
+		"category": "block"
+	},
+	"lift_arrival_sound_9": {
+		"sounds": [
+			"ate:lift_arrival_sound_9"
+		],
+		"category": "block"
+	},
+	"lift_arrival_sound_10": {
+		"sounds": [
+			"ate:lift_arrival_sound_10"
+		],
+		"category": "block"
+	}
+}

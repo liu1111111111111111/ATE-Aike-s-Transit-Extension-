@@ -1,20 +1,99 @@
 {
 	"textures": {
-		"0": "ate:block/fujitec_mic400_1",
-		"particle": "ate:block/fujitec_mic400_1"
+		"0": "ate:block/lift_arrival_sound_player",
+		"particle": "ate:block/lift_arrival_sound_player"
 	},
 	"elements": [
 		{
-			"from": [4, 0, 0],
-			"to": [12, 16, 1],
+			"from": [
+				3,
+				3,
+				0
+			],
+			"to": [
+				13,
+				13,
+				0.2
+			],
 			"faces": {
-				"north": { "uv": [0, 0, 16, 16], "texture": "#0" },
-				"east": { "uv": [0, 0, 1, 16], "texture": "#0" },
-				"south": { "uv": [0, 0, 16, 16], "texture": "#0" },
-				"west": { "uv": [0, 0, 1, 16], "texture": "#0" },
-				"up": { "uv": [0, 0, 16, 1], "texture": "#0" },
-				"down": { "uv": [0, 15, 16, 16], "texture": "#0" }
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				}
 			}
 		}
-	]
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"translation": [
+				0,
+				3.75,
+				7.5
+			]
+		},
+		"thirdperson_lefthand": {
+			"translation": [
+				0,
+				3.75,
+				7.5
+			]
+		},
+		"fixed": {
+			"translation": [
+				0,
+				0,
+				8.5
+			]
+		}
+	}
 }

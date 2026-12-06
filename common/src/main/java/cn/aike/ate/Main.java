@@ -11,8 +11,8 @@ public class Main {
 
 	public static void init(RegistriesWrapper registries) {
 		// ===== 原有内容（富士达）=====
-		registries.registerBlockAndItem("fujitec_mic400_1", AteBlocks.ATE_LIFT_CALL_BUTTON, AteItemGroups.BLOCK_GROUP);
-		registries.registerBlockEntityType("fujitec_mic400_1", AteBlockEntityTypes.ATE_LIFT_CALL_BUTTON);
+		registries.registerBlockAndItem("fujitec_mic400_1", AteBlocks.FUJITEC_MIC400_1, AteItemGroups.BLOCK_GROUP);
+		registries.registerBlockEntityType("fujitec_mic400_1", AteBlockEntityTypes.FUJITEC_MIC400_1_ENTITY);
 		registries.registerBlockAndItem("fujitec_mic400_1_panel", AteBlocks.ATE_LIFT_PANEL, AteItemGroups.BLOCK_GROUP);
 		registries.registerBlockEntityType("fujitec_mic400_1_panel", AteBlockEntityTypes.ATE_LIFT_PANEL);
 
@@ -23,12 +23,13 @@ public class Main {
 		registries.registerBlockAndItem("lift_arrival_sound_player", AteBlocks.LIFT_ARRIVAL_SOUND_PLAYER, AteItemGroups.BLOCK_GROUP);
 		registries.registerBlockEntityType("lift_arrival_sound_player", AteBlockEntityTypes.LIFT_ARRIVAL_SOUND_PLAYER_ENTITY);
 
-		// ===== 品牌外呼（注册名和贴图文件一一对应）=====
+		// ===== 品牌外呼与按钮（注册名和贴图文件一一对应）=====
 		registries.registerBlockAndItem("hitachi_vib681_single", AteBlocks.HITACHI_VIB681_SINGLE, AteItemGroups.BLOCK_GROUP);
 		registries.registerBlockEntityType("hitachi_vib681_single", AteBlockEntityTypes.HITACHI_VIB681_SINGLE_ENTITY);
 
 		registries.registerBlockAndItem("schindler_linea_panel_1_black_single", AteBlocks.SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE, AteItemGroups.BLOCK_GROUP);
 		registries.registerBlockEntityType("schindler_linea_panel_1_black_single", AteBlockEntityTypes.SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE_ENTITY);
+
 
 		// 电梯门：方块不自动生成物品，用自定义物品（能一次放两格宽）
 		registries.registerBlock("glass_lift_door_1", AteBlocks.GLASS_LIFT_DOOR_1);

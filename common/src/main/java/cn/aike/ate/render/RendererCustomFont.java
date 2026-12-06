@@ -6,7 +6,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Matrix4f;
 import cn.aike.ate.Main;
-import cn.aike.ate.AteCustomFontManager;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -14,10 +16,18 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.Resource;
 
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * 自定义字体渲染：字体图集（PNG）和字符度量（JSON）预生成在
+ * assets/ate/font/（图集）与 assets/ate/fontdata/（度量）下，
+ * 由源 TTF 离线渲染而来，运行时不再依赖 AWT，手机上也能正常显示。
+ */
 public class RendererCustomFont {
     private static final Map<String, RendererCustomFont> INSTANCES = new HashMap<>();
 
@@ -25,12 +35,6 @@ public class RendererCustomFont {
     private ResourceLocation fontAtlas;
     private final Map<Character, CharInfo> charMap = new HashMap<>();
     private boolean initialized = false;
-
-    private static final String DEFAULT_CHAR_SET =
-            "0123456789" +
-                    "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
-                    "abcdefghijklmnopqrstuvwxyz" +
-                    " .:-+*/|<>()[]{}";
 
     public RendererCustomFont(String fontName) {
         this.fontName = fontName;
@@ -44,91 +48,39 @@ public class RendererCustomFont {
         if (initialized) return;
 
         try {
-            generateFontAtlas();
-            Main.LOGGER.debug("Font atlas for '{}' initialized with {} characters", fontName, charMap.size());
+            final ResourceLocation pngLoc = new ResourceLocation(Main.MOD_ID, "font/" + fontName + ".png");
+            final ResourceLocation jsonLoc = new ResourceLocation(Main.MOD_ID, "fontdata/" + fontName + ".json");
+
+            final Resource atlasResource = Minecraft.getInstance().getResourceManager().getResource(pngLoc);
+            NativeImage atlasImage;
+            try (InputStream is = atlasResource.getInputStream()) {
+                atlasImage = NativeImage.read(is);
+            }
+            fontAtlas = Minecraft.getInstance().getTextureManager()
+                    .register("ate_font_atlas_" + fontName, new DynamicTexture(atlasImage));
+
+            String json;
+            try (InputStream is = Minecraft.getInstance().getResourceManager().getResource(jsonLoc).getInputStream()) {
+                byte[] bytes = is.readAllBytes();
+                json = new String(bytes, StandardCharsets.UTF_8);
+            }
+
+            JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+            for (Map.Entry<String, JsonElement> entry : root.getAsJsonObject("chars").entrySet()) {
+                String key = entry.getKey();
+                if (key.length() != 1) continue;
+                var arr = entry.getValue().getAsJsonArray();
+                charMap.put(key.charAt(0), new CharInfo(
+                        arr.get(0).getAsFloat(), arr.get(1).getAsFloat(),
+                        arr.get(2).getAsFloat(), arr.get(3).getAsFloat(),
+                        arr.get(4).getAsInt(), arr.get(5).getAsInt()));
+            }
+
             initialized = true;
+            Main.LOGGER.debug("Font atlas for '{}' initialized with {} characters", fontName, charMap.size());
         } catch (Exception e) {
             Main.LOGGER.error("Failed to initialize font atlas for '{}': {}", fontName, e.getMessage());
         }
-    }
-
-    private void generateFontAtlas() {
-        AteCustomFontManager fontManager = AteCustomFontManager.getInstance();
-        fontManager.initialize();
-
-        int atlasWidth = 1024;
-        int atlasHeight = 1024;
-        NativeImage atlasImage = new NativeImage(
-                NativeImage.Format.RGBA,
-                atlasWidth,
-                atlasHeight,
-                false
-        );
-
-        // 清空图集
-        for (int y = 0; y < atlasHeight; y++) {
-            for (int x = 0; x < atlasWidth; x++) {
-                atlasImage.setPixelRGBA(x, y, 0);
-            }
-        }
-
-        int currentX = 0;
-        int currentY = 0;
-        int maxRowHeight = 0;
-        int padding = 1; // 字符间填充
-
-        for (char c : DEFAULT_CHAR_SET.toCharArray()) {
-            AteCustomFontManager.FontTexture charTexture =
-                    fontManager.getStringTexture(String.valueOf(c), 0xFFFFFFFF, fontName);
-
-            if (charTexture != null && charTexture.getImage() != null) {
-                NativeImage charImage = charTexture.getImage();
-                int charW = charTexture.getWidth();
-                int charH = charTexture.getHeight();
-
-                // 检查是否需要换行
-                if (currentX + charW + padding > atlasWidth) {
-                    currentX = 0;
-                    currentY += maxRowHeight + padding;
-                    maxRowHeight = 0;
-                }
-
-                // 确保不会超出图集边界
-                if (currentY + charH + padding > atlasHeight) {
-                    Main.LOGGER.warn("Font atlas too small for font '{}', some characters may be missing", fontName);
-                    break;
-                }
-
-                // 复制字符图像到图集
-                for (int y = 0; y < charH; y++) {
-                    for (int x = 0; x < charW; x++) {
-                        int pixel = charImage.getPixelRGBA(x, y);
-                        atlasImage.setPixelRGBA(currentX + x, currentY + y, pixel);
-                    }
-                }
-
-                // 计算UV坐标
-                float u1 = (float) currentX / atlasWidth;
-                float v1 = (float) currentY / atlasHeight;
-                float u2 = (float) (currentX + charW) / atlasWidth;
-                float v2 = (float) (currentY + charH) / atlasHeight;
-
-                charMap.put(c, new CharInfo(u1, v1, u2, v2, charW, charH));
-
-                currentX += charW + padding;
-                maxRowHeight = Math.max(maxRowHeight, charH);
-
-                charTexture.close();
-            }
-        }
-
-        // 创建动态纹理
-        DynamicTexture texture = new DynamicTexture(atlasImage);
-        fontAtlas = Minecraft.getInstance()
-                .getTextureManager()
-                .register("font_atlas_" + fontName + "_" + System.currentTimeMillis(), texture);
-
-        atlasImage.close();
     }
 
     // 保持向后兼容的重载方法
@@ -177,6 +129,11 @@ public class RendererCustomFont {
         int blue = color & 0xFF;
         if (alpha == 0) alpha = 255;
 
+        // 空格按数字"0"的宽度占位（字体图集里空格字形只有 1px 宽），
+        // 这样 " 1" 与 "01" 布局一致，单位数补位时前一位是完整空位
+        CharInfo zeroInfo = renderer.charMap.get('0');
+        float spaceRefWidth = zeroInfo != null ? zeroInfo.width : 5f;
+
         // 计算文本总宽度（考虑字符间距）
         float totalWidth = 0;
         float spacingFactor = 0.8f;
@@ -191,7 +148,8 @@ public class RendererCustomFont {
             char c = text.charAt(i);
             CharInfo info = renderer.charMap.get(c);
             if (info == null) continue;
-            totalWidth += info.width * scale * spacingFactor;
+            float advWidth = (c == ' ') ? spaceRefWidth : info.width;
+            totalWidth += advWidth * scale * spacingFactor;
 
             // 除了最后一个字符，添加字符间距
             if (i < text.length() - 1) {
@@ -229,7 +187,7 @@ public class RendererCustomFont {
             float charWidth = info.width * scale;
             float charHeight = info.height * scale;
 
-            // 渲染字符四边形
+            // 渲染字符四边形（正面朝局部 -z，配合外侧 rotateZ(180) 后朝向玩家且方向正确）
             vertexConsumer.vertex(matrix, currentX, y + charHeight, z)
                     .color(red, green, blue, alpha)
                     .uv(info.u1, info.v2)
@@ -258,8 +216,8 @@ public class RendererCustomFont {
                     .uv2(light)
                     .endVertex();
 
-            // 移动到下一个字符位置
-            currentX += charWidth * spacingFactor;
+            // 移动到下一个字符位置（空格按数字宽度占位）
+            currentX += (c == ' ' ? spaceRefWidth : info.width) * scale * spacingFactor;
 
             // 如果不是最后一个字符，添加字符间距
             if (i < text.length() - 1) {

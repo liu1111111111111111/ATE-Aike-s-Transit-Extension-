@@ -1,8 +1,39 @@
 {
-	"variants": {
-		"facing=north": { "model": "ate:block/lift_arrival_sound_player" },
-		"facing=east": { "model": "ate:block/lift_arrival_sound_player", "y": 90 },
-		"facing=south": { "model": "ate:block/lift_arrival_sound_player", "y": 180 },
-		"facing=west": { "model": "ate:block/lift_arrival_sound_player", "y": 270 }
-	}
+	"multipart": [
+		{
+			"when": {
+				"facing": "north"
+			},
+			"apply": {
+				"model": "ate:block/lift_arrival_sound_player"
+			}
+		},
+		{
+			"when": {
+				"facing": "east"
+			},
+			"apply": {
+				"model": "ate:block/lift_arrival_sound_player",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "south"
+			},
+			"apply": {
+				"model": "ate:block/lift_arrival_sound_player",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "west"
+			},
+			"apply": {
+				"model": "ate:block/lift_arrival_sound_player",
+				"y": 270
+			}
+		}
+	]
 }

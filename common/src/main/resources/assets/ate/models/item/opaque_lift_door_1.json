@@ -1,0 +1,6 @@
+{
+	"parent": "item/generated",
+	"textures": {
+		"layer0": "ate:block/opaque_lift_door_1"
+	}
+}

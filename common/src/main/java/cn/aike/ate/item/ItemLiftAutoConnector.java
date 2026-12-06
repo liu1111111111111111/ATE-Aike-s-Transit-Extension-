@@ -27,13 +27,6 @@ public class ItemLiftAutoConnector extends ItemLiftButtonsLinkModifier {
 
     private static final Logger LOGGER = LogManager.getLogger("LiftAutoConnector");
     private static final int MAX_FLOORS = 512;
-    private static final String LIFT_TRACK_ID = "mtr:lift_track_floor_1";
-    private static final String BUTTON_ID = "ate:fujitec_mic400_1";
-    private static final String ID1 = "ate:lift_arrival_sound_player";
-    private static final String ID3 = "mtr:lift_panel_odd_1";
-    private static final String ID4 = "mtr:lift_panel_odd_2";
-    private static final String ID5 = "ate:lift_arrival_light";
-    private static final String ID7 = "ate:fujitec_mic400_1_panel";
 
     public ItemLiftAutoConnector() {
         super(true);
@@ -51,7 +44,7 @@ public class ItemLiftAutoConnector extends ItemLiftButtonsLinkModifier {
         String key;
         if (state.getBlock() instanceof BlockLiftTrackFloor) {
             key = "msg.ate.clicked_track";
-        } else if (isConnectableBlock(blockId)) {
+        } else if (isConnectableBlock(state)) {
             key = "msg.ate.clicked_device";
         } else {
             key = "msg.ate.clicked_invalid";
@@ -80,8 +73,8 @@ public class ItemLiftAutoConnector extends ItemLiftButtonsLinkModifier {
 
         boolean isEndTrack = stateEnd.getBlock() instanceof BlockLiftTrackFloor;
         boolean isCurrentTrack = stateCurrent.getBlock() instanceof BlockLiftTrackFloor;
-        boolean isEndDevice = isConnectableBlock(Registry.BLOCK.getKey(stateEnd.getBlock()));
-        boolean isCurrentDevice = isConnectableBlock(Registry.BLOCK.getKey(stateCurrent.getBlock()));
+        boolean isEndDevice = isConnectableBlock(stateEnd);
+        boolean isCurrentDevice = isConnectableBlock(stateCurrent);
 
         if (isEndTrack && isCurrentDevice) {
             trackPos = posEnd;
@@ -168,14 +161,15 @@ public class ItemLiftAutoConnector extends ItemLiftButtonsLinkModifier {
         }
     }
 
-    private boolean isConnectableBlock(ResourceLocation blockId) {
-        final String idStr = blockId.toString();
-        return idStr.equals(BUTTON_ID) ||
-                idStr.equals(ID1) ||
-                idStr.equals(ID3) ||
-                idStr.equals(ID4) ||
-                idStr.equals(ID5) ||
-                idStr.equals(ID7);
+    /**
+     * 按方块类型判断可连接性：
+     * BlockLiftButtons —— 富士达/日立/迅达外呼、到站音效播放器；
+     * BlockLiftPanelBase —— 到站灯等面板类设备。
+     * 不再维护 ID 白名单，新增品牌外呼自动可连。
+     */
+    private boolean isConnectableBlock(BlockState state) {
+        return state.getBlock() instanceof BlockLiftButtons
+                || state.getBlock() instanceof BlockLiftPanelBase;
     }
 
     @Override
