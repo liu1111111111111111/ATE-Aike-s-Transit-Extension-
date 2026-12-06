@@ -1,7 +1,8 @@
 {
 	"textures": {
 		"1": "ate:block/schindler_linea_panel_1_black_single",
-		"particle": "ate:block/schindler_linea_panel_1_black_single"
+		"particle": "ate:block/schindler_linea_panel_1_black_single",
+		"0": "ate:block/schindler_linea_panel_1_black_single"
 	},
 	"elements": [
 		{
