@@ -1,5 +1,6 @@
 package cn.aike.ate.network;
 
+import cn.aike.ate.Main;
 import cn.aike.ate.block.LiftArrivalSoundPlayerEntity;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
