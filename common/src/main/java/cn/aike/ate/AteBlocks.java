@@ -26,9 +26,4 @@ public class AteBlocks {
 	public static final RegistryObject<Block> SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE = new RegistryObject<>(() -> new BrandLiftButtonsBlock(
 			BrandLiftButtonsBlock.PANEL_SINGLE, BrandLiftButtonsBlock.PANEL_DUAL,
 			() -> AteBlockEntityTypes.SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE_ENTITY.get()));
-
-	// ===== 品牌按钮（迅达）=====
-	public static final RegistryObject<Block> SCHINDLER_FI_GS_BUTTON_1 = new RegistryObject<>(() -> new BrandLiftButtonsBlock(
-			BrandLiftButtonsBlock.BUTTON_SINGLE, BrandLiftButtonsBlock.BUTTON_DUAL,
-			() -> AteBlockEntityTypes.SCHINDLER_FI_GS_BUTTON_1_ENTITY.get()));
 }
