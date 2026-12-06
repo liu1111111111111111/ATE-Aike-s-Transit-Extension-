@@ -12,7 +12,7 @@ import java.util.function.Supplier;
 
 /**
  * 通用品牌电梯按钮/外呼方块：注册名决定品牌（hitachi_vib681_single、
- * schindler_fi_gs_button_1、schindler_linea_panel_1_black_single），
+ * schindler_linea_panel_1_black_single），
  * 模型和贴图按注册名对应。
  */
 public class BrandLiftButtonsBlock extends AbstractLiftButtonsBlock {
@@ -36,17 +36,22 @@ public class BrandLiftButtonsBlock extends AbstractLiftButtonsBlock {
     }
 
     @Override
-    public VoxelShape getSingleShape() {
+    public BlockEntityType<? extends BlockEntityMapper> getBlockEntityType() {
+        return entityType.get();
+    }
+
+    @Override
+    public BlockEntityMapper createBlockEntity(BlockPos pos, BlockState state) {
+        return new BrandLiftButtonsBlockEntity(pos, state, entityType);
+    }
+
+    @Override
+    protected VoxelShape getSingleBaseShape() {
         return singleShape;
     }
 
     @Override
-    public VoxelShape getDualShape() {
+    protected VoxelShape getDualBaseShape() {
         return dualShape;
-    }
-
-    @Override
-    public Supplier<BlockEntityType<? extends BlockEntityMapper>> getEntityType() {
-        return entityType;
     }
 }
