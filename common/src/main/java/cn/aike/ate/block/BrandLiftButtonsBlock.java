@@ -2,6 +2,7 @@ package cn.aike.ate.block;
 
 import mtr.mappings.BlockEntityMapper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -35,22 +36,17 @@ public class BrandLiftButtonsBlock extends AbstractLiftButtonsBlock {
     }
 
     @Override
-    public BlockEntityType<? extends BlockEntityMapper> getBlockEntityType() {
-        return entityType.get();
-    }
-
-    @Override
-    public BlockEntityMapper createBlockEntity(BlockPos pos, BlockState state) {
-        return new BrandLiftButtonsBlockEntity(pos, state, entityType);
-    }
-
-    @Override
-    protected VoxelShape getSingleBaseShape() {
+    public VoxelShape getSingleShape() {
         return singleShape;
     }
 
     @Override
-    protected VoxelShape getDualBaseShape() {
+    public VoxelShape getDualShape() {
         return dualShape;
+    }
+
+    @Override
+    public Supplier<BlockEntityType<? extends BlockEntityMapper>> getEntityType() {
+        return entityType;
     }
 }
