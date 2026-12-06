@@ -6,6 +6,8 @@
 	"block.ate.schindler_linea_panel_1_black_single": "迅达 LINEA 电梯外呼",
 	"block.ate.glass_lift_door_1": "玻璃电梯门",
 	"block.ate.opaque_lift_door_1": "不透明电梯门",
+	"itemGroup.ate.tool_group": "ATE 工具",
+	"itemGroup.ate.block_group ": "ATE 电梯配件",
 	"item.ate.glass_lift_door_1": "玻璃电梯门",
 	"item.ate.opaque_lift_door_1": "不透明电梯门",
 	"item.ate.lift_floor_setter": "电梯楼层设置器",
