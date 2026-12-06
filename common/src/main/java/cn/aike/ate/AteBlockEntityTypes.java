@@ -27,15 +27,10 @@ public class AteBlockEntityTypes {
 
 	// ===== 品牌外呼（富士达、日立、迅达）=====
 	public static final RegistryObject<BlockEntityType<BrandLiftButtonsBlockEntity>> HITACHI_VIB681_SINGLE_ENTITY = new RegistryObject<>(() -> RegistryUtilities.getBlockEntityType(
-			(pos, state) -> new BrandLiftButtonsBlockEntity(pos, state, () -> HITACHI_VIB681_SINGLE_ENTITY.get()),
+			(pos, state) -> new BrandLiftButtonsBlockEntity(pos, state, () -> AteBlockEntityTypes.HITACHI_VIB681_SINGLE_ENTITY.get()),
 			AteBlocks.HITACHI_VIB681_SINGLE.get()));
 
 	public static final RegistryObject<BlockEntityType<BrandLiftButtonsBlockEntity>> SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE_ENTITY = new RegistryObject<>(() -> RegistryUtilities.getBlockEntityType(
-			(pos, state) -> new BrandLiftButtonsBlockEntity(pos, state, () -> SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE_ENTITY.get()),
+			(pos, state) -> new BrandLiftButtonsBlockEntity(pos, state, () -> AteBlockEntityTypes.SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE_ENTITY.get()),
 			AteBlocks.SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE.get()));
-
-	// ===== 品牌按钮（迅达）=====
-	public static final RegistryObject<BlockEntityType<BrandLiftButtonsBlockEntity>> SCHINDLER_FI_GS_BUTTON_1_ENTITY = new RegistryObject<>(() -> RegistryUtilities.getBlockEntityType(
-			(pos, state) -> new BrandLiftButtonsBlockEntity(pos, state, () -> SCHINDLER_FI_GS_BUTTON_1_ENTITY.get()),
-			AteBlocks.SCHINDLER_FI_GS_BUTTON_1.get()));
 }
