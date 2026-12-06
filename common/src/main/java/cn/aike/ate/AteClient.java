@@ -8,7 +8,6 @@ import cn.aike.ate.render.RendererCustomFont;
 import cn.aike.ate.render.RendererFujitecMic400;
 import cn.aike.ate.render.RendererHitachiVib681;
 import cn.aike.ate.render.RendererLiftArrivalLight;
-import cn.aike.ate.render.RendererSchindlerFiGsButton;
 import cn.aike.ate.render.RendererSchindlerLinea;
 import cn.aike.ate.screen.LiftArrivalSoundPlayerScreen;
 import net.fabricmc.api.ClientModInitializer;
@@ -39,7 +38,6 @@ public class AteClient implements ClientModInitializer {
 		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.LIFT_ARRIVAL_SOUND_PLAYER.get(), RenderType.cutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.HITACHI_VIB681_SINGLE.get(), RenderType.cutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE.get(), RenderType.cutout());
-		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.SCHINDLER_FI_GS_BUTTON_1.get(), RenderType.cutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.ATE_LIFT_CALL_BUTTON.get(), RenderType.cutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.OPAQUE_LIFT_DOOR_1.get(), RenderType.cutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.GLASS_LIFT_DOOR_1.get(), RenderType.cutout());
@@ -64,10 +62,6 @@ public class AteClient implements ClientModInitializer {
 		BlockEntityRendererRegistry.register(
 				AteBlockEntityTypes.SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE_ENTITY.get(),
 				context -> new RendererSchindlerLinea()
-		);
-		BlockEntityRendererRegistry.register(
-				AteBlockEntityTypes.SCHINDLER_FI_GS_BUTTON_1_ENTITY.get(),
-				context -> new RendererSchindlerFiGsButton()
 		);
 		BlockEntityRendererRegistry.register(
 				AteBlockEntityTypes.OPAQUE_LIFT_DOOR_TILE_ENTITY.get(),
