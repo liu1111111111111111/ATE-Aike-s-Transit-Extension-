@@ -1,0 +1,10 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "ate:hitachi-bxsclc5-led.ttf",
+      "size": 11,
+      "oversample": 1.0
+    }
+  ]
+}

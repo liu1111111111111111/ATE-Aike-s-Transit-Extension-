@@ -1,0 +1,10 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "ate:fujitec_computer_control.ttf",
+      "size": 11,
+      "oversample": 1.0
+    }
+  ]
+}
