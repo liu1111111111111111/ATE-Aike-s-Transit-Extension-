@@ -41,6 +41,11 @@
 	"screen.ate.lift_arrival_sound_player.confirm": "保存",
 	"screen.ate.lift_arrival_sound_player.desc": "选择 1-10 号到站音效",
 	"block.ate.fujitec_mic400_1_panel": "富士达 MIC400 电梯面板",
+	"block.ate.smart_dispatch_panel": "电梯智能分配面板",
 	"item.ate.mod_logo": "ATE 模组标志",
-	"item.ate.onboard_tool": "电梯车内工具"
+	"item.ate.onboard_tool": "电梯车内工具",
+	"block.ate.group_dispatch_panel": "电梯智能分配面板 v2",
+	"item.ate.dispatch_panel_linker": "面板连接器",
+	"tooltip.ate.dispatch_panel_linker.line1": "先点楼层轨道再点面板：连接",
+	"tooltip.ate.dispatch_panel_linker.line2": "潜行点面板：清空连接"
 }

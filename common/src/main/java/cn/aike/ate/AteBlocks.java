@@ -3,9 +3,11 @@ package cn.aike.ate;
 import cn.aike.ate.block.AteLiftPanel;
 import cn.aike.ate.block.BrandLiftButtonsBlock;
 import cn.aike.ate.block.GlassLiftDoorBlock;
+import cn.aike.ate.block.GroupDispatchPanelBlock;
 import cn.aike.ate.block.LiftArrivalLightBlock;
 import cn.aike.ate.block.LiftArrivalSoundPlayerBlock;
 import cn.aike.ate.block.OpaqueLiftDoorBlock;
+import cn.aike.ate.block.SmartDispatchPanelBlock;
 import mtr.RegistryObject;
 import net.minecraft.world.level.block.Block;
 
@@ -27,4 +29,10 @@ public class AteBlocks {
 	public static final RegistryObject<Block> SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE = new RegistryObject<>(() -> new BrandLiftButtonsBlock(
 			BrandLiftButtonsBlock.PANEL_SINGLE, BrandLiftButtonsBlock.PANEL_DUAL,
 			() -> AteBlockEntityTypes.SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE_ENTITY.get()));
+
+	// ===== 智能分配面板（群控派梯）=====
+	public static final RegistryObject<Block> SMART_DISPATCH_PANEL = new RegistryObject<>(SmartDispatchPanelBlock::new);
+
+	// ===== 智能分配面板 v27（全新实现，自带同步与连接器）=====
+	public static final RegistryObject<Block> GROUP_DISPATCH_PANEL = new RegistryObject<>(GroupDispatchPanelBlock::new);
 }

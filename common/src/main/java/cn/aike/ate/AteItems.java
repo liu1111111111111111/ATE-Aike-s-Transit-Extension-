@@ -1,6 +1,7 @@
 package cn.aike.ate;
 
 import cn.aike.ate.item.ItemGlassLiftDoor;
+import cn.aike.ate.item.ItemDispatchPanelLinker;
 import cn.aike.ate.item.ItemLiftAutoConnector;
 import cn.aike.ate.item.ItemLiftPartsLinkModifier;
 import cn.aike.ate.item.ItemOpaqueLiftDoor;
@@ -28,4 +29,8 @@ public class AteItems {
 			new RegistryObject<>(() -> new ItemGlassLiftDoor(RegistryUtilities.createItemProperties(AteItemGroups.BLOCK_GROUP::get)));
 	public static final RegistryObject<Item> LIFT_PARTS_LINK_MODIFIER =
 			new RegistryObject<>(() -> new ItemLiftPartsLinkModifier(true));
+
+	// ===== 智能分配面板 v27（全新实现）=====
+	public static final RegistryObject<Item> DISPATCH_PANEL_LINKER =
+			new RegistryObject<>(ItemDispatchPanelLinker::new);
 }

@@ -1,0 +1,26 @@
+{
+	"parent": "ate:block/smart_dispatch_panel",
+	"display": {
+		"thirdperson_righthand": {
+			"translation": [
+				0,
+				3.75,
+				7.5
+			]
+		},
+		"thirdperson_lefthand": {
+			"translation": [
+				0,
+				3.75,
+				7.5
+			]
+		},
+		"fixed": {
+			"translation": [
+				0,
+				0,
+				8.5
+			]
+		}
+	}
+}

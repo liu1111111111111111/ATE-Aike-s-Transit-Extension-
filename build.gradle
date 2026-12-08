@@ -41,10 +41,12 @@ subprojects {
 	dependencies {
 		
 		minecraft "com.mojang:minecraft:${minecraft_version}"
-		mappings is_1_19_3 ? loom.officialMojangMappings() : loom.layered() {
-			officialMojangMappings()
-			parchment("org.parchmentmc.data:parchment-${minecraft_version}:${parchment_version}@zip")
-		}
+		// parchment 下载超时，暂时移除（仅影响参数名/文档，不影响编译）
+		mappings loom.officialMojangMappings()
+		// mappings is_1_19_3 ? loom.officialMojangMappings() : loom.layered() {
+		// 	officialMojangMappings()
+		// 	parchment("org.parchmentmc.data:parchment-${minecraft_version}:${parchment_version}@zip")
+		// }
 		implementation files("../checkouts/mtr-common.jar")
 	}
 }

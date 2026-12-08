@@ -30,6 +30,15 @@ public class Main {
 		registries.registerBlockAndItem("schindler_linea_panel_1_black_single", AteBlocks.SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE, AteItemGroups.BLOCK_GROUP);
 		registries.registerBlockEntityType("schindler_linea_panel_1_black_single", AteBlockEntityTypes.SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE_ENTITY);
 
+		// ===== 智能分配面板（群控派梯）=====
+		registries.registerBlockAndItem("smart_dispatch_panel", AteBlocks.SMART_DISPATCH_PANEL, AteItemGroups.BLOCK_GROUP);
+		registries.registerBlockEntityType("smart_dispatch_panel", AteBlockEntityTypes.SMART_DISPATCH_PANEL_ENTITY);
+
+		// ===== 智能分配面板 v27（全新实现，自带同步与连接器）=====
+		registries.registerBlockAndItem("group_dispatch_panel", AteBlocks.GROUP_DISPATCH_PANEL, AteItemGroups.BLOCK_GROUP);
+		registries.registerBlockEntityType("group_dispatch_panel", AteBlockEntityTypes.GROUP_DISPATCH_PANEL_ENTITY);
+		registries.registerItem("dispatch_panel_linker", AteItems.DISPATCH_PANEL_LINKER, AteItemGroups.TOOL_GROUP);
+
 
 		// 电梯门：方块不自动生成物品，用自定义物品（能一次放两格宽）
 		registries.registerBlock("glass_lift_door_1", AteBlocks.GLASS_LIFT_DOOR_1);

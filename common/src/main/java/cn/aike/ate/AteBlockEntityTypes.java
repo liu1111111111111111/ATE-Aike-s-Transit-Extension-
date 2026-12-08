@@ -3,9 +3,11 @@ package cn.aike.ate;
 import cn.aike.ate.block.AteLiftPanel;
 import cn.aike.ate.block.BrandLiftButtonsBlockEntity;
 import cn.aike.ate.block.GlassLiftDoorBlock;
+import cn.aike.ate.block.GroupDispatchPanelEntity;
 import cn.aike.ate.block.LiftArrivalLightBlock;
 import cn.aike.ate.block.LiftArrivalSoundPlayerEntity;
 import cn.aike.ate.block.OpaqueLiftDoorBlock;
+import cn.aike.ate.block.SmartDispatchPanelEntity;
 import mtr.RegistryObject;
 import mtr.mappings.RegistryUtilities;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -33,4 +35,14 @@ public class AteBlockEntityTypes {
 	public static final RegistryObject<BlockEntityType<BrandLiftButtonsBlockEntity>> SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE_ENTITY = new RegistryObject<>(() -> RegistryUtilities.getBlockEntityType(
 			(pos, state) -> new BrandLiftButtonsBlockEntity(pos, state, () -> AteBlockEntityTypes.SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE_ENTITY.get()),
 			AteBlocks.SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE.get()));
+
+	// ===== 智能分配面板（群控派梯）=====
+	public static final RegistryObject<BlockEntityType<SmartDispatchPanelEntity>> SMART_DISPATCH_PANEL_ENTITY = new RegistryObject<>(() -> RegistryUtilities.getBlockEntityType(
+			SmartDispatchPanelEntity::new,
+			AteBlocks.SMART_DISPATCH_PANEL.get()));
+
+	// ===== 智能分配面板 v27（全新实现，自带同步与连接器）=====
+	public static final RegistryObject<BlockEntityType<GroupDispatchPanelEntity>> GROUP_DISPATCH_PANEL_ENTITY = new RegistryObject<>(() -> RegistryUtilities.getBlockEntityType(
+			GroupDispatchPanelEntity::new,
+			AteBlocks.GROUP_DISPATCH_PANEL.get()));
 }

@@ -2,6 +2,7 @@ package cn.aike.ate;
 
 import cn.aike.ate.block.LiftArrivalSoundPlayerEntity;
 import cn.aike.ate.render.RenderGlassLiftDoor;
+import cn.aike.ate.render.RenderGroupDispatchPanel;
 import cn.aike.ate.render.RenderLiftArrivalSoundPlayer;
 import cn.aike.ate.render.RenderOpaqueLiftDoor;
 import cn.aike.ate.render.RendererCustomFont;
@@ -9,6 +10,7 @@ import cn.aike.ate.render.RendererFujitecMic400;
 import cn.aike.ate.render.RendererHitachiVib681;
 import cn.aike.ate.render.RendererLiftArrivalLight;
 import cn.aike.ate.render.RendererSchindlerLinea;
+import cn.aike.ate.render.RendererSmartDispatchPanel;
 import cn.aike.ate.screen.LiftArrivalSoundPlayerScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
@@ -41,6 +43,8 @@ public class AteClient implements ClientModInitializer {
 		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.FUJITEC_MIC400_1.get(), RenderType.cutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.OPAQUE_LIFT_DOOR_1.get(), RenderType.cutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.GLASS_LIFT_DOOR_1.get(), RenderType.cutout());
+		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.SMART_DISPATCH_PANEL.get(), RenderType.cutout());
+		BlockRenderLayerMap.INSTANCE.putBlock(AteBlocks.GROUP_DISPATCH_PANEL.get(), RenderType.cutout());
 
 		// 方块实体渲染器
 		BlockEntityRendererRegistry.register(
@@ -62,6 +66,14 @@ public class AteClient implements ClientModInitializer {
 		BlockEntityRendererRegistry.register(
 				AteBlockEntityTypes.SCHINDLER_LINEA_PANEL_1_BLACK_SINGLE_ENTITY.get(),
 				context -> new RendererSchindlerLinea()
+		);
+		BlockEntityRendererRegistry.register(
+				AteBlockEntityTypes.SMART_DISPATCH_PANEL_ENTITY.get(),
+				context -> new RendererSmartDispatchPanel()
+		);
+		BlockEntityRendererRegistry.register(
+				AteBlockEntityTypes.GROUP_DISPATCH_PANEL_ENTITY.get(),
+				context -> new RenderGroupDispatchPanel()
 		);
 		BlockEntityRendererRegistry.register(
 				AteBlockEntityTypes.OPAQUE_LIFT_DOOR_TILE_ENTITY.get(),
